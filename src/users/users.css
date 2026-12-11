@@ -1,0 +1,131 @@
+:root {
+  color-scheme: light;
+  font: 100%/1.55 system-ui, "Microsoft YaHei", sans-serif;
+  color: #1b283a;
+  background: #f4f6f9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  border-top: 4px solid #245786;
+}
+
+.directory {
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 6vw, 4.5rem) clamp(1rem, 4vw, 2rem);
+}
+
+.directory-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-block-end: 1.5rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  line-height: 1.25;
+}
+
+.user-count {
+  margin: 0;
+  color: #4b5d71;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.directory-panel {
+  overflow: hidden;
+  border: 1px solid #d5dfe9;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+th,
+td {
+  padding: 0.875rem clamp(0.5rem, 2.5vw, 1.5rem);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+thead {
+  background: #eaf0f7;
+  color: #304e6b;
+}
+
+tbody tr {
+  border-top: 1px solid #e2e8f0;
+}
+
+tbody tr:hover {
+  background: #f6f9fc;
+}
+
+.login {
+  font: 0.875rem/1.55 ui-monospace, Consolas, monospace;
+  color: #4b5d71;
+}
+
+.role,
+.user-status {
+  white-space: nowrap;
+}
+
+.user-status {
+  display: inline-block;
+  border-radius: 0.25rem;
+  padding: 0.125rem 0.375rem;
+  background: #eef0f3;
+  color: #4b5563;
+  font-size: 0.8125rem;
+}
+
+.user-status.active {
+  background: #e9f5ee;
+  color: #20583b;
+}
+
+.feedback {
+  margin: 0;
+  padding: 2rem 1rem;
+  text-align: center;
+  color: #4b5d71;
+}
+
+.feedback.error p {
+  margin: 0 0 0.875rem;
+  color: #9d2929;
+}
+
+button {
+  border: 1px solid #a1b7cc;
+  border-radius: 0.25rem;
+  padding: 0.375rem 0.875rem;
+  background: #fff;
+  color: #245786;
+  cursor: pointer;
+  font: inherit;
+}
+
+button:hover {
+  background: #eaf0f7;
+}
+
+button:focus-visible {
+  outline: 2px solid #245786;
+  outline-offset: 3px;
+}
