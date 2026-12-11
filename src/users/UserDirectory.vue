@@ -1,21 +1,36 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import { listUsers, type UserSummary } from "./api";
 
 const users = ref<UserSummary[]>([]);
 const state = ref<"loading" | "ready" | "error">("loading");
+const nameSearch = ref("");
+const nameQuery = computed(() => nameSearch.value.trim());
+const retryCount = ref(0);
 
-async function loadUsers() {
-  state.value = "loading";
+async function loadUsers(name: string, signal: AbortSignal) {
   try {
-    users.value = await listUsers();
+    const results = await listUsers(name, signal);
+    if (signal.aborted) return;
+
+    users.value = results;
     state.value = "ready";
   } catch {
-    state.value = "error";
+    if (!signal.aborted) state.value = "error";
   }
 }
 
-onMounted(loadUsers);
+watch([nameQuery, retryCount], ([name, attempt], [, previousAttempt], onCleanup) => {
+  const request = new AbortController();
+  state.value = "loading";
+
+  const delay = attempt === previousAttempt ? 250 : 0;
+  const timer = setTimeout(() => void loadUsers(name, request.signal), delay);
+  onCleanup(() => {
+    clearTimeout(timer);
+    request.abort();
+  });
+}, { immediate: true });
 </script>
 
 <template>
@@ -23,17 +38,25 @@ onMounted(loadUsers);
     <header class="directory-heading">
       <h1 id="directory-title">用户一览</h1>
       <p class="user-count" role="status">
-        <template v-if="state === 'ready'">共 {{ users.length }} 位用户</template>
+        <template v-if="state === 'ready'">
+          <template v-if="nameQuery">找到 {{ users.length }} 位用户</template>
+          <template v-else>共 {{ users.length }} 位用户</template>
+        </template>
       </p>
     </header>
+
+    <div class="directory-search">
+      <label for="user-name-search">按姓名搜索</label>
+      <input id="user-name-search" v-model="nameSearch" type="search" autocomplete="off" />
+    </div>
 
     <div class="directory-panel" :aria-busy="state === 'loading'">
       <p v-if="state === 'loading'" class="feedback" role="status">正在加载用户…</p>
       <div v-else-if="state === 'error'" class="feedback error">
         <p role="alert">用户列表加载失败。</p>
-        <button type="button" @click="loadUsers">重试</button>
+        <button type="button" @click="retryCount++">重试</button>
       </div>
-      <p v-else-if="!users.length" class="feedback">暂无用户。</p>
+      <p v-else-if="!users.length" class="feedback">{{ nameQuery ? "未找到匹配的用户。" : "暂无用户。" }}</p>
       <table v-else aria-labelledby="directory-title">
         <thead>
           <tr>
