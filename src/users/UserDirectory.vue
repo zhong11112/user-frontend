@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
 import { listUsers, type UserSummary } from "./api";
+import ExcelAnalysis from "./ExcelAnalysis.vue";
 
 const users = ref<UserSummary[]>([]);
 const state = ref<"loading" | "ready" | "error">("loading");
@@ -43,6 +44,7 @@ watch([nameQuery, retryCount], ([name, attempt], [, previousAttempt], onCleanup)
           <template v-else>共 {{ users.length }} 位用户</template>
         </template>
       </p>
+      <a class="analysis-link" href="#excel-analysis">Excel AI 分析</a>
     </header>
 
     <div class="directory-search">
@@ -78,5 +80,7 @@ watch([nameQuery, retryCount], ([name, attempt], [, previousAttempt], onCleanup)
         </tbody>
       </table>
     </div>
+
+    <ExcelAnalysis />
   </main>
 </template>

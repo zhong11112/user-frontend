@@ -24,7 +24,6 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  justify-content: space-between;
   gap: 0.5rem 1rem;
   margin-block-end: 1.5rem;
 }
@@ -36,7 +35,7 @@ h1 {
 }
 
 .user-count {
-  margin: 0;
+  margin: 0 auto 0 0;
   color: #4b5d71;
   font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
@@ -148,7 +147,127 @@ button:hover {
 }
 
 button:focus-visible,
-.directory-search input:focus-visible {
+.directory-search input:focus-visible,
+.analysis-field :is(input, textarea):focus-visible,
+.analysis-link:focus-visible {
   outline: 2px solid #245786;
   outline-offset: 3px;
+}
+
+.analysis-link {
+  color: #245786;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+.analysis-panel {
+  margin-block-start: 2rem;
+  scroll-margin-block-start: 1rem;
+  padding: clamp(1rem, 4vw, 1.5rem);
+  border: 1px solid #d5dfe9;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.analysis-panel :is(h2, h3) {
+  margin: 0;
+  line-height: 1.3;
+}
+
+.analysis-panel h2 {
+  font-size: 1.25rem;
+}
+
+.analysis-detail {
+  margin: 0.375rem 0 0;
+  color: #4b5d71;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.analysis-form {
+  display: grid;
+  gap: 0.875rem;
+  max-width: 36rem;
+  margin-block-start: 1.125rem;
+}
+
+.analysis-field {
+  display: grid;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+.analysis-field label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.analysis-field :is(input, textarea) {
+  width: 100%;
+  min-width: 0;
+  color: inherit;
+  font: inherit;
+}
+
+.analysis-field input::file-selector-button,
+.analysis-field textarea {
+  border: 1px solid #a1b7cc;
+  border-radius: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.analysis-field input::file-selector-button {
+  margin-inline-end: 0.75rem;
+  cursor: pointer;
+}
+
+.analysis-field textarea {
+  resize: vertical;
+}
+
+.analysis-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  color: #4b5d71;
+  font-size: 0.875rem;
+}
+
+.analysis-actions button {
+  border-color: #245786;
+  background: #245786;
+  color: #fff;
+  font-weight: 600;
+}
+
+.analysis-actions button:hover:not(:disabled) {
+  background: #194469;
+}
+
+.analysis-actions button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.analysis-error {
+  margin: 1rem 0 0;
+  color: #9d2929;
+}
+
+.analysis-result {
+  margin-block-start: 1.25rem;
+  padding-block-start: 1.25rem;
+  border-top: 1px solid #d5dfe9;
+}
+
+.analysis-report {
+  margin-block-start: 0.875rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
