@@ -1,6 +1,8 @@
 :root {
   color-scheme: light;
   font: 100%/1.55 system-ui, "Microsoft YaHei", sans-serif;
+  --accent: #2863cf;
+  --panel-padding: clamp(1rem, 2.5vw, 1.75rem);
   color: #1b283a;
   background: #f4f6f9;
 }
@@ -11,27 +13,111 @@
 
 body {
   margin: 0;
-  border-top: 4px solid #245786;
 }
 
-.directory {
-  max-width: 64rem;
+.workspace {
+  display: grid;
+  grid-template-columns: clamp(13rem, 18vw, 15rem) minmax(0, 1fr);
+  min-height: 100vh;
+  background: #162a45;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  max-height: 100dvh;
+  overflow-y: auto;
+  padding: 2rem 1rem;
+  color: #fff;
+}
+
+.brand,
+.sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-inline: 1rem;
+}
+
+.brand {
+  margin-bottom: 2rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.brand svg {
+  width: 1.75rem;
+}
+
+.sidebar nav {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.sidebar a {
+  padding-block: 0.8125rem;
+  border-radius: 0.5rem;
+  color: #d2deee;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.sidebar a svg {
+  width: 1.25rem;
+}
+
+.sidebar a:hover {
+  background: #233f62;
+  color: #fff;
+}
+
+.sidebar a[aria-current="page"] {
+  color: #fff;
+  background: var(--accent);
+}
+
+.sidebar a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.content {
+  background: #f4f6f9;
+  padding: clamp(1.5rem, 3.5vw, 3rem) clamp(1rem, 4vw, 4rem);
+}
+
+.content > * {
+  max-width: 72rem;
   margin-inline: auto;
-  padding: clamp(2rem, 6vw, 4.5rem) clamp(1rem, 4vw, 2rem);
+}
+
+h1 {
+  margin-block: 0 1.5rem;
+  font-size: clamp(1.5rem, 3vw, 1.875rem);
+  line-height: 1.25;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.panel {
+  overflow: hidden;
+  border: 1px solid #dce3ec;
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 2px 5px #162a4506;
 }
 
 .directory-heading {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.5rem 1rem;
-  margin-block-end: 1.5rem;
-}
-
-h1 {
-  margin: 0;
-  font-size: clamp(1.5rem, 4vw, 2rem);
-  line-height: 1.25;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1.25rem var(--panel-padding);
 }
 
 .user-count {
@@ -42,50 +128,62 @@ h1 {
 }
 
 .directory-search {
-  display: grid;
-  gap: 0.375rem;
-  max-width: 22rem;
-  margin-block-end: 1rem;
+  position: relative;
+  width: min(100%, 17rem);
 }
 
-.directory-search label {
-  font-size: 0.875rem;
-  font-weight: 600;
+.directory-search svg {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.125rem;
+  color: #65768a;
+  pointer-events: none;
 }
 
 .directory-search input {
-  min-width: 0;
-  border: 1px solid #a1b7cc;
-  border-radius: 0.25rem;
-  padding: 0.5rem 0.75rem;
+  width: 100%;
+  border: 1px solid #c4d0de;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem 0.5rem 2.375rem;
   background: #fff;
   color: inherit;
   font: inherit;
+  font-size: 0.875rem;
 }
 
 .directory-panel {
-  overflow: hidden;
-  border: 1px solid #d5dfe9;
-  border-radius: 0.5rem;
-  background: #fff;
+  overflow-x: auto;
+  border-top: 1px solid #e2e8f0;
 }
 
 table {
   width: 100%;
+  min-width: 32rem;
   border-collapse: collapse;
   font-size: 0.9375rem;
 }
 
 th,
 td {
-  padding: 0.875rem clamp(0.5rem, 2.5vw, 1.5rem);
+  padding: 1rem var(--panel-padding);
   text-align: start;
   overflow-wrap: anywhere;
 }
 
 thead {
-  background: #eaf0f7;
-  color: #304e6b;
+  background: #f7f9fc;
+  color: #4b5d71;
+  font-size: 0.875rem;
+}
+
+thead th {
+  padding-block: 0.75rem;
+}
+
+th {
+  font-weight: 600;
 }
 
 tbody tr {
@@ -107,17 +205,27 @@ tbody tr:hover {
 }
 
 .user-status {
-  display: inline-block;
-  border-radius: 0.25rem;
-  padding: 0.125rem 0.375rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 1rem;
+  padding: 0.125rem 0.625rem;
   background: #eef0f3;
   color: #4b5563;
   font-size: 0.8125rem;
 }
 
+.user-status::before {
+  content: "";
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
 .user-status.active {
-  background: #e9f5ee;
-  color: #20583b;
+  background: #e5f7ee;
+  color: #107448;
 }
 
 .feedback {
@@ -134,8 +242,8 @@ tbody tr:hover {
 
 button {
   border: 1px solid #a1b7cc;
-  border-radius: 0.25rem;
-  padding: 0.375rem 0.875rem;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
   background: #fff;
   color: #245786;
   cursor: pointer;
@@ -148,35 +256,19 @@ button:hover {
 
 button:focus-visible,
 .directory-search input:focus-visible,
-.analysis-field :is(input, textarea):focus-visible,
-.analysis-link:focus-visible {
-  outline: 2px solid #245786;
+.file-picker:focus-within,
+.analysis-field textarea:focus-visible {
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
-.analysis-link {
-  color: #245786;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  text-underline-offset: 0.2em;
-}
-
 .analysis-panel {
-  margin-block-start: 2rem;
-  scroll-margin-block-start: 1rem;
-  padding: clamp(1rem, 4vw, 1.5rem);
-  border: 1px solid #d5dfe9;
-  border-radius: 0.5rem;
-  background: #fff;
+  padding: var(--panel-padding);
 }
 
-.analysis-panel :is(h2, h3) {
+.analysis-panel h3 {
   margin: 0;
   line-height: 1.3;
-}
-
-.analysis-panel h2 {
-  font-size: 1.25rem;
 }
 
 .analysis-detail {
@@ -188,9 +280,51 @@ button:focus-visible,
 
 .analysis-form {
   display: grid;
-  gap: 0.875rem;
-  max-width: 36rem;
-  margin-block-start: 1.125rem;
+  gap: 1.25rem;
+  max-width: 42rem;
+  margin-block-start: 1.5rem;
+}
+
+.file-picker {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.375rem;
+  padding: 1.5rem 1rem;
+  border: 1px dashed #a1b7d6;
+  border-radius: 0.5rem;
+  background: #f7faff;
+  font-size: 0.875rem;
+  color: #4b5d71;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.file-picker:hover {
+  border-color: var(--accent);
+}
+
+.file-picker svg {
+  width: 2rem;
+  color: var(--accent);
+}
+
+.file-action {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.file-picker input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.file-picker input:disabled {
+  cursor: wait;
 }
 
 .analysis-field {
@@ -204,29 +338,15 @@ button:focus-visible,
   font-weight: 600;
 }
 
-.analysis-field :is(input, textarea) {
+.analysis-field textarea {
   width: 100%;
   min-width: 0;
-  color: inherit;
-  font: inherit;
-}
-
-.analysis-field input::file-selector-button,
-.analysis-field textarea {
-  border: 1px solid #a1b7cc;
-  border-radius: 0.25rem;
+  border: 1px solid #c4d0de;
+  border-radius: 0.5rem;
   padding: 0.5rem 0.75rem;
   background: #fff;
   color: inherit;
   font: inherit;
-}
-
-.analysis-field input::file-selector-button {
-  margin-inline-end: 0.75rem;
-  cursor: pointer;
-}
-
-.analysis-field textarea {
   resize: vertical;
 }
 
@@ -240,14 +360,14 @@ button:focus-visible,
 }
 
 .analysis-actions button {
-  border-color: #245786;
-  background: #245786;
+  border-color: var(--accent);
+  background: var(--accent);
   color: #fff;
   font-weight: 600;
 }
 
 .analysis-actions button:hover:not(:disabled) {
-  background: #194469;
+  background: #1c50ae;
 }
 
 .analysis-actions button:disabled {
@@ -270,4 +390,75 @@ button:focus-visible,
   margin-block-start: 0.875rem;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+@media (max-width: 50rem) {
+  .workspace {
+    grid-template-columns: 4.75rem minmax(0, 1fr);
+  }
+
+  .sidebar {
+    padding: 1.5rem 0.375rem;
+  }
+
+  .brand {
+    justify-content: center;
+    padding: 0;
+    margin-bottom: 1.5rem;
+  }
+
+  .brand span {
+    display: none;
+  }
+
+  .sidebar a {
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.75rem 0;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .directory-search {
+    width: 100%;
+  }
+
+  table {
+    min-width: 0;
+  }
+
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    padding: 0.875rem var(--panel-padding);
+  }
+
+  tbody tr:first-child {
+    border-top: 0;
+  }
+
+  tbody :is(th, td) {
+    padding: 0;
+  }
+
+  .login {
+    grid-row: 2;
+  }
+
+  .role,
+  tbody td:last-child {
+    text-align: end;
+    font-size: 0.8125rem;
+  }
 }

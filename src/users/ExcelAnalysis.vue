@@ -57,18 +57,24 @@ async function submit() {
 </script>
 
 <template>
-  <section id="excel-analysis" class="analysis-panel" aria-labelledby="analysis-title">
+  <section class="panel analysis-panel" aria-labelledby="analysis-title">
     <header>
       <h2 id="analysis-title">Excel AI 分析</h2>
-      <p id="analysis-file-help" class="analysis-detail">支持 .xlsx 和 .xls，单个文件最大 10 MB。文件内容由本机 AI 分析。</p>
+      <p class="analysis-detail">文件内容由本机 AI 分析。</p>
     </header>
 
     <form class="analysis-form" @submit.prevent="submit">
-      <div class="analysis-field">
-        <label for="analysis-file">Excel 文件</label>
+      <label class="file-picker" for="analysis-file">
         <input id="analysis-file" type="file" accept=".xlsx,.xls" required :disabled="busy"
-          aria-describedby="analysis-file-help" @change="selectFile" />
-      </div>
+          aria-label="Excel 文件" aria-describedby="analysis-file-help" @change="selectFile" />
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M8 12h8v6H8z M8 15h8 M12 12v6" />
+        </svg>
+        <strong v-if="file">{{ file.name }}</strong>
+        <span class="file-action">{{ file ? "重新选择文件" : "选择 Excel 文件" }}</span>
+        <span id="analysis-file-help">支持 .xlsx 和 .xls，单个文件最大 10 MB。</span>
+      </label>
       <div class="analysis-field">
         <label for="analysis-question">分析问题（可选）</label>
         <textarea id="analysis-question" v-model="question" rows="2" maxlength="300" :disabled="busy"

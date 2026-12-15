@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
 import { listUsers, type UserSummary } from "./api";
-import ExcelAnalysis from "./ExcelAnalysis.vue";
 
 const users = ref<UserSummary[]>([]);
 const state = ref<"loading" | "ready" | "error">("loading");
@@ -35,22 +34,25 @@ watch([nameQuery, retryCount], ([name, attempt], [, previousAttempt], onCleanup)
 </script>
 
 <template>
-  <main class="directory">
+  <section class="panel" aria-labelledby="directory-title">
     <header class="directory-heading">
-      <h1 id="directory-title">用户一览</h1>
+      <h2 id="directory-title">用户列表</h2>
       <p class="user-count" role="status">
         <template v-if="state === 'ready'">
           <template v-if="nameQuery">找到 {{ users.length }} 位用户</template>
           <template v-else>共 {{ users.length }} 位用户</template>
         </template>
       </p>
-      <a class="analysis-link" href="#excel-analysis">Excel AI 分析</a>
+      <label class="directory-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="7.5" />
+          <path d="m16 16 5 5" />
+        </svg>
+        <input id="user-name-search" v-model="nameSearch" type="search" autocomplete="off"
+          aria-label="按姓名搜索" placeholder="按姓名搜索" />
+      </label>
     </header>
-
-    <div class="directory-search">
-      <label for="user-name-search">按姓名搜索</label>
-      <input id="user-name-search" v-model="nameSearch" type="search" autocomplete="off" />
-    </div>
 
     <div class="directory-panel" :aria-busy="state === 'loading'">
       <p v-if="state === 'loading'" class="feedback" role="status">正在加载用户…</p>
@@ -80,7 +82,5 @@ watch([nameQuery, retryCount], ([name, attempt], [, previousAttempt], onCleanup)
         </tbody>
       </table>
     </div>
-
-    <ExcelAnalysis />
-  </main>
+  </section>
 </template>

@@ -1,5 +1,5 @@
 import { createApp } from "vue";
-import UserDirectory from "./UserDirectory.vue";
+import Workspace from "./Workspace.vue";
 import "./users.css";
 
-createApp(UserDirectory).mount("#user-directory-app");
+createApp(Workspace).mount("#user-directory-app");
