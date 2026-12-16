@@ -2,6 +2,7 @@
 import { onBeforeUnmount, onMounted, shallowRef, watchEffect } from "vue";
 import UserDirectory from "./UserDirectory.vue";
 import ExcelAnalysis from "./ExcelAnalysis.vue";
+import BrowserAutomation from "./BrowserAutomation.vue";
 
 const pages = [
   {
@@ -15,6 +16,12 @@ const pages = [
     title: "文件上传",
     component: ExcelAnalysis,
     icon: "M12 16V3 M7 8l5-5 5 5 M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4",
+  },
+  {
+    hash: "#browser-automation",
+    title: "浏览器自动化",
+    component: BrowserAutomation,
+    icon: "M20 12V5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7 M2 8h18 M6 5.5h.1 M9 5.5h.1 M14 12l8 4-3.5 1.5L17 21z",
   },
 ];
 
